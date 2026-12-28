@@ -36,8 +36,9 @@ jobs:
         with:
           persist-credentials: false
 
+      # Locked to one exact version, as anyone who takes over a tag could change what it runs.
       - name: Build PDF
-        uses: xu-cheng/latex-action@v4
+        uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b # v4
         with:
           root_file: resume.tex
           latexmk_use_lualatex: true
