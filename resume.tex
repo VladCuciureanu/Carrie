@@ -39,6 +39,14 @@
   pdfborder={0 0 0},
 }
 
+% Links: a thin underline in the accent color (links must fit on one line)
+\newsavebox{\linkbox}
+\let\plainhref\href
+\renewcommand{\href}[2]{\plainhref{#1}{%
+  \sbox{\linkbox}{#2}%
+  \rlap{\textcolor{accent!65}{\rule[-1.9pt]{\wd\linkbox}{0.5pt}}}%
+  \usebox{\linkbox}}}
+
 % ── Dimensions ────────────────────────────────────────────────────────────────
 \newlength{\leftcolwidth}
 \newlength{\rightcolwidth}
@@ -57,8 +65,8 @@
 \newlength{\projectdesc}
 
 \setlength{\colgap}{28.3bp}
-\setlength{\headergap}{22.5bp}
-\setlength{\sidebarsectionsep}{33.9bp}
+\setlength{\headergap}{18bp}
+\setlength{\sidebarsectionsep}{29bp}
 \setlength{\sidebarsubsectionsep}{10bp}
 \setlength{\sidebarheadingsep}{14bp}
 \setlength{\sidebarsubheadingsep}{4.5bp}
@@ -66,7 +74,7 @@
 \setlength{\jobrolesep}{5.3bp}
 \setlength{\roletodesc}{7.5bp}
 \setlength{\bulletsep}{0.5bp} % design spec: 5.2bp; reduced to fit page
-\setlength{\jobseplen}{17.5bp}
+\setlength{\jobseplen}{13.5bp}
 \setlength{\projectseplen}{15bp}
 \setlength{\projectdesc}{8.05bp} % 66% of \roletodesc
 
@@ -144,6 +152,14 @@
   \par\nointerlineskip\vspace{\roletodesc}%
 }
 
+% Client within a job: name (semibold)  date, then a hairline to the column edge
+\newcommand{\cliententry}[2]{%
+  \noindent{\bodytext\color{heading}\textbf{#1}}%
+  \hspace{5pt}\datetext{#2}\hspace{6pt}%
+  {\color{muted!35}\leaders\hrule height 2.6pt depth -2.1pt\hfill}\kern0pt%
+  \par\nointerlineskip\vspace{\jobrolesep}%
+}
+
 % Bullet list for job descriptions
 \newlist{bullets}{itemize}{1}
 \setlist[bullets]{
@@ -159,16 +175,24 @@
 % Spacing between job blocks
 \newcommand{\jobsep}{\par\nointerlineskip\vspace{\jobseplen}}
 
+% Spacing between clients of the same job
+\newcommand{\clientsep}{\par\nointerlineskip\vspace{\sidebarsubsectionsep}}
+
 % Spacing between project blocks
 \newcommand{\projectsep}{\par\nointerlineskip\vspace{\projectseplen}}
 
 % Project entry: Name · Type  Year + description paragraph
 \newcommand{\projectentry}[4]{%
+  \projecttitle{#1}{#2}{#3}%
+  {\bodytext #4\par}%
+}
+
+% Project title only, for projects described in bullets
+\newcommand{\projecttitle}[3]{%
   {\fontsize{9}{12}\selectfont\color{heading}%
     \textbf{#1} \,\textperiodcentered\, #2}%
   \hspace{5pt}\datetext{#3}%
   \par\nointerlineskip\vspace{\projectdesc}%
-  {\bodytext #4\par}%
 }
 
 % ══════════════════════════════════════════════════════════════════════════════
